@@ -1,0 +1,231 @@
+:root {
+  --color-primary: #b08968;
+  --color-primary-dark: #8c6a4f;
+  --color-primary-light: #ddb892;
+  --color-gold: #c9a84c;
+  --color-gold-light: #f5e6b8;
+  --color-silver: #a8a9ad;
+  --color-bronze: #cd7f32;
+  --color-bg: #fdf8f4;
+  --color-bg-alt: #f5ede6;
+  --color-text: #3d2c1e;
+  --color-text-light: #6b5744;
+  --color-white: #ffffff;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Raleway', sans-serif;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* ===== GLOBAL MOBILE ===== */
+@media (max-width: 768px) {
+  section {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+
+  section > div {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* ===== MOBILE MENU ===== */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+
+  .nav-menu {
+    position: fixed !important;
+    top: 0 !important;
+    right: -100% !important;
+    width: 280px !important;
+    height: 100vh !important;
+    background: #fdf8f4 !important;
+    flex-direction: column !important;
+    padding: 80px 32px 32px !important;
+    gap: 24px !important;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.1) !important;
+    transition: right 0.3s ease !important;
+    z-index: 999 !important;
+  }
+
+  .nav-menu.open {
+    right: 0 !important;
+  }
+}
+
+/* ===== HERO RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+    padding: 32px 20px !important;
+    text-align: center;
+  }
+
+  .hero-grid > div:first-child {
+    order: 1;
+  }
+
+  .hero-grid > div:last-child {
+    order: 2;
+  }
+
+  .hero-grid h1 {
+    font-size: 2rem !important;
+    word-break: break-word;
+  }
+
+  .hero-grid p {
+    max-width: 100% !important;
+  }
+
+  .hero-buttons {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .hero-buttons a {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero-info {
+    justify-content: center !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+}
+
+/* ===== ABOUT RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .about-grid > div:first-child {
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-grid > div:first-child > div {
+    max-width: 300px !important;
+  }
+
+  .about-stats {
+    gap: 12px !important;
+  }
+}
+
+/* ===== SERVICES RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .service-card-top {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .variants-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== CONTACT RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .contact-cta {
+    display: flex !important;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .contact-grid iframe {
+    height: 280px !important;
+  }
+}
+
+/* ===== FOOTER RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .footer-top {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+  }
+
+  .footer-top > div:last-child {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ===== WHATSAPP FLOATING BUTTON (MOBILE) ===== */
+.whatsapp-float {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  z-index: 900;
+  transition: transform 0.3s;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .whatsapp-float {
+    display: flex;
+  }
+}
